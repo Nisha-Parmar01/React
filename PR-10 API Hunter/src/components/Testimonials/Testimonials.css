@@ -1,0 +1,139 @@
+.section-header {
+  max-width: 600px;
+  margin: auto;
+}
+
+.badge-title {
+  display: inline-block;
+  background: rgba(230, 67, 8, 0.171);
+  color: var(--primary-color);
+  font-size: 12px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 15px;
+}
+
+.main-title {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.sub-title {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.testimonial-section {
+  background: #020b1c;
+  padding: 80px 0;
+  color: var(--white);
+}
+
+.testimonial-section.about .main-title {
+  font-size: 36px;
+}
+
+.testimonial-card {
+  background: #0b162a;
+  border: none;
+  border-radius: 18px;
+  padding: 12px;
+  transition: all 0.3s ease;
+  height: 100%;
+  display: flex;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-6px) scale(1.02);
+}
+
+.testimonial-card .card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.stars {
+  color: #ffc107;
+  margin-bottom: 15px;
+}
+
+.review-text {
+  color: #cbd5e1;
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+  flex-grow: 1;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-info img {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #1e293b;
+}
+
+.user-info h6 {
+  margin: 0;
+  font-weight: 600;
+}
+
+.user-info span {
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+.divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 60px 0;
+}
+
+.stats h3 {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.stats p {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.stat-item {
+  position: relative;
+}
+
+.stat-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 20%;
+  height: 60%;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+@media (max-width: 768px){
+  .testimonial-section {
+    padding: 60px 0;
+  }
+
+  .stat-item::after {
+    display: none;
+  }
+
+  .main-title {
+    font-size: 26px;
+  }
+
+  .review-text {
+    font-size: 14px;
+  }
+}

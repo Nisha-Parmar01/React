@@ -1,0 +1,59 @@
+{
+  "products": [
+    {
+      "title": "Running shoes ",
+      "price": "900.00",
+      "description": "Nice shoes for this shop",
+      "category": "Ruining ",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCw6IS4pH7qNmuVbBboqx8t2AX-wY-IixM1g&s",
+      "id": "Yb31kpfTEmA"
+    },
+    {
+      "title": "Running shoes ",
+      "price": 100,
+      "description": "Nice shoes for this shop",
+      "category": "Ruining ",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRX2r48rxu9voBx-COjpWAE5Dr5WiRP3A2Yfw&s",
+      "id": "lRcbl4rKlOQ",
+      "sizes": [
+        "8"
+      ],
+      "colors": [
+        "red blue black"
+      ],
+      "rating": 3
+    },
+    {
+      "title": "Casual shoes ",
+      "price": 700,
+      "description": "Nice shoes for this shop",
+      "category": "causal ",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmiUHfywKAc_BRVLz_niLVs5pYkMov4V-Gww&s",
+      "id": "edJAukqIjwY",
+      "sizes": [
+        "8"
+      ],
+      "colors": [
+        "white orange black"
+      ],
+      "rating": 3
+    },
+    {
+      "title": "aaa",
+      "price": 700,
+      "category": "casual",
+      "rating": 3,
+      "sizes": [
+        "8"
+      ],
+      "colors": [
+        "white orange black"
+      ],
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9SRRmhH4X5N2e4QalcoxVbzYsD44C-sQv-w&s",
+      "description": "nmbjsbankk",
+      "createdAt": 1774633898517,
+      "id": "8DrsCU9p7gw"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

@@ -1,0 +1,74 @@
+.category-section {
+  background: var(--light-bg);
+  padding: 50px 0;
+}
+
+.category-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.category-header p {
+  color: var(--text-color);
+}
+
+.category-header a {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.category-header a:hover {
+  color: var(--primary-hover);
+}
+
+.category-card {
+  height: 260px;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  position: relative;
+  color: var(--white);
+  border: none;
+  cursor: pointer;
+}
+
+.card-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.85;
+  transition: var(--transition);
+}
+
+.category-card:hover .card-bg {
+  transform: scale(1.05);
+  opacity: 1;
+}
+
+.category-card .card-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.product-count {
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4px 8px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+  display: inline-block;
+}
+
+.shop-btn {
+  color: var(--white);
+  font-weight: 500;
+}
+
+.shop-btn:hover {
+  color: var(--primary-color);
+}
