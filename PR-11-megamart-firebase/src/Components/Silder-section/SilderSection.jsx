@@ -3,12 +3,12 @@ import "./silderSection.css";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 
 const DEFAULT_ITEMS = [
-  { id: 1, image: "./src/image/shopping-item-1.png", title: "T-SHIRT", subtitle: "MIN. 30% OFF", badge: "SHOP NOW" },
-  { id: 2, image: "./src/image/shopping-item-2.png", title: "SHIRT", subtitle: "MIN. 30% OFF", badge: "SHOP NOW" },
-  { id: 3, image: "./src/image/shooping-item-3.png", title: "DRESSES", subtitle: "FLAT 30-55% OFF", badge: "SHOP NOW" },
-  { id: 4, image: "./src/image/shooping-item-4.png", title: "JACKET", subtitle: "FLAT 30-55% OFF", badge: "SHOP NOW" },
-  { id: 5, image: "./src/image/shooping-item-6.png", title: "TOP", subtitle: "MIN. 30% OFF", badge: "SHOP NOW" },
-  { id: 6, image: "./src/image/shooping-item-5.png", title: "SHORTS", subtitle: "UP TO 60% OFF", badge: "SHOP NOW" },
+  { id: 1, image: "/image/shopping-item-1.png", title: "T-SHIRT", subtitle: "MIN. 30% OFF", badge: "SHOP NOW" },
+  { id: 2, image: "/image/shopping-item-2.png", title: "SHIRT", subtitle: "MIN. 30% OFF", badge: "SHOP NOW" },
+  { id: 3, image: "/image/shooping-item-3.png", title: "DRESSES", subtitle: "FLAT 30-55% OFF", badge: "SHOP NOW" },
+  { id: 4, image: "/image/shooping-item-4.png", title: "JACKET", subtitle: "FLAT 30-55% OFF", badge: "SHOP NOW" },
+  { id: 5, image: "/image/shooping-item-6.png", title: "TOP", subtitle: "MIN. 30% OFF", badge: "SHOP NOW" },
+  { id: 6, image: "/image/shooping-item-5.png", title: "SHORTS", subtitle: "UP TO 60% OFF", badge: "SHOP NOW" },
 ];
 
 const SliderSection = ({ items = DEFAULT_ITEMS, title = "VALUE FINDS", autoPlay = true, autoPlayInterval = 3500 }) => {
@@ -19,14 +19,12 @@ const SliderSection = ({ items = DEFAULT_ITEMS, title = "VALUE FINDS", autoPlay 
   const [slideWidth, setSlideWidth] = useState(0);
   const total = items.length;
 
-  // determine visible slides based on width
   const computeVisible = (w) => {
     if (w < 600) return 1;
     if (w < 1000) return 3;
     return 5;
   };
 
-  // recalc sizes
   const recalc = () => {
     const container = containerRef.current;
     if (!container) return;
@@ -35,7 +33,6 @@ const SliderSection = ({ items = DEFAULT_ITEMS, title = "VALUE FINDS", autoPlay 
     setVisible(vis);
     const sw = w / vis;
     setSlideWidth(sw);
-    // ensure current is in bounds (for small screen)
     if (current > total - 1) setCurrent(0);
   };
 
@@ -43,7 +40,6 @@ const SliderSection = ({ items = DEFAULT_ITEMS, title = "VALUE FINDS", autoPlay 
     recalc();
     window.addEventListener("resize", recalc);
     return () => window.removeEventListener("resize", recalc);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // autoplay
@@ -56,11 +52,10 @@ const SliderSection = ({ items = DEFAULT_ITEMS, title = "VALUE FINDS", autoPlay 
         return next;
       });
     }, autoPlayInterval);
-    // pause on hover handled by CSS pointer-events (we'll stop interval on unmount)
     return () => clearInterval(id);
   }, [autoPlayInterval, autoPlay, total]);
 
-  // ensure translate matches current
+ 
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;

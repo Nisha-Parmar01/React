@@ -22,13 +22,13 @@ const Banner = () => {
                     <div className="slider-container">
                         <Slider {...settings}>
                             <div className="slide">
-                                <img src="./src/image/banner-1.png" alt="slide1" />
+                                <img src="/image/banner-1.png" alt="slide1" />
                             </div>
                             <div className="slide">
-                                <img src="./src/image/banner-2.png" alt="slide2" />
+                                <img src="/image/banner-2.png" alt="slide2" />
                             </div>
                             <div className="slide">
-                                <img src="./src/image/banner-3.png" alt="slide3" />
+                                <img src="/image/banner-3.png" alt="slide3" />
                             </div>
                         </Slider>
                     </div>

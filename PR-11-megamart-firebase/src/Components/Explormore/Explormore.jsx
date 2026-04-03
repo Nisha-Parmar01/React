@@ -26,22 +26,22 @@ const Explormore = () => {
                     <div className="row text-center">
                         <h3 className="mb-4">EXPLORE MORE</h3>
                         <div className="col-6 col-lg-2 mb-3">
-                            <img src="./src/image/exploremore-1.webp" className="img-fluid rounded" alt="explore1" />
+                            <img src="/image/exploremore-1.webp" className="img-fluid rounded" alt="explore1" />
                         </div>
                         <div className="col-6 col-lg-2 mb-3">
-                            <img src="./src/image/exploremore2.webp" className="img-fluid rounded" alt="explore2" />
+                            <img src="/image/exploremore2.webp" className="img-fluid rounded" alt="explore2" />
                         </div>
                         <div className="col-6 col-lg-2 mb-3">
-                            <img src="./src/image/exploremore3.avif" className="img-fluid rounded" alt="explore3" />
+                            <img src="/image/exploremore3.avif" className="img-fluid rounded" alt="explore3" />
                         </div>
                         <div className="col-6 col-lg-2 mb-3">
-                            <img src="./src/image/exploremore5.jpg" className="img-fluid rounded" alt="explore4" />
+                            <img src="/image/exploremore5.jpg" className="img-fluid rounded" alt="explore4" />
                         </div>
                         <div className="col-6 col-lg-2 mb-3">
-                            <img src="./src/image/exploremore6.jpeg" className="img-fluid rounded" alt="explore4" />
+                            <img src="/image/exploremore6.jpeg" className="img-fluid rounded" alt="explore4" />
                         </div>
                         <div className="col-6 col-lg-2 mb-3">
-                            <img src="./src/image/exploremore7.webp" className="img-fluid rounded" alt="explore4" />
+                            <img src="/image/exploremore7.webp" className="img-fluid rounded" alt="explore4" />
                         </div>
                     </div>
                 </div>
@@ -51,7 +51,7 @@ const Explormore = () => {
                 <div className="container">
                     <div className="row">
                         <div className="saleposter-image">
-                            <img src="./src/image/saleposter.jpeg"></img>
+                            <img src="/image/saleposter.jpeg"></img>
                         </div>
                     </div>
                 </div>
@@ -75,13 +75,13 @@ const Explormore = () => {
                     <div className="slider-container">
                         <Slider {...settings}>
                             <div className="slide">
-                                <img src="./src/image/banner-6.png" alt="slide1" />
+                                <img src="/image/banner-6.png" alt="slide1" />
                             </div>
                             <div className="slide">
-                                <img src="./src/image/banner-1.png" alt="slide2" />
+                                <img src="/image/banner-1.png" alt="slide2" />
                             </div>
                             <div className="slide">
-                                <img src="./src/image/banner-3.png" alt="slide3" />
+                                <img src="/image/banner-3.png" alt="slide3" />
                             </div>
                         </Slider>
                     </div>
@@ -174,19 +174,19 @@ const Explormore = () => {
                 <div className='container'>
                     <div className='row d-flex justify-content-center text-center'>
                         <div className='col-6 col-lg-2'>
-                            <img src='https://cdn-icons-png.flaticon.com/512/1311/1311095.png' className='product-image'></img>
-                            <p>1L + products</p>
+                            <img src='/image/product-img.png' className='product-image'></img>
+                              <p>1L + products</p>
                         </div>
                         <div className='col-6 col-lg-2'>
-                            <img src='./src/image/product-img2.png' className='product-image'></img>
+                            <img src='/image/product-img2.png' className='product-image'></img>
                             <p>Easy 15 Days</p>
                         </div>
                         <div className='col-6 col-lg-2'>
-                            <img src='./src/image/product-img3.png' className='product-image'></img>
+                            <img src='/image/product-img3.png' className='product-image'></img>
                             <p>Authentic Brands</p>
                         </div>
                         <div className='col-6 col-lg-2'>
-                            <img src='./src/image/product-img4.png' className='product-image'></img>
+                            <img src='/image/product-img4.png' className='product-image'></img>
                             <p>Free Shipping</p>
                         </div>
                     </div>

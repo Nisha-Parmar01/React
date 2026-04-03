@@ -6,7 +6,7 @@ import {
   getProducts,
 } from "../../Service/Action/ProductAction/ProductAction";
 import { FaRegEdit } from "react-icons/fa";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { IoChevronDownSharp } from "react-icons/io5";
 import { CiHeart } from "react-icons/ci";
@@ -356,7 +356,9 @@ const Men = () => {
                       <div key={v.id} className="col-12 col-lg-4">
                         <div className="mens-card shadow rounded">
                           <div className="men-card-image">
-                            <img src={v.image} alt={v.name} />
+                            <Link to={`/product/${v.id}`}>
+                              <img src={v.image} alt={v.name} />
+                            </Link>
                             <CiHeart className="wishlist-icon" />
                           </div>
                           <div className="men-card-content p-2">

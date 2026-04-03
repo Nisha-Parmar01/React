@@ -118,10 +118,8 @@ const Edit = () => {
       await dispatch(updateProduct(id, InputForm));
       setSuccessMessage("Product updated successfully!");
 
-      // Auto-hide success message after 3 seconds
       setTimeout(() => setSuccessMessage(""), 3000);
 
-      // Navigate after a short delay to show success message
       setTimeout(() => {
         const gender = (InputForm.genderType || "").toString().toLowerCase();
         if (gender === "men" || gender === "male") {

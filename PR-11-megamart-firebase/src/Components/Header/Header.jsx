@@ -23,7 +23,7 @@ const Header = () => {
             <Navbar>
                 <Container>
                     <Navbar.Brand as={Link} to="/"> 
-                        <img src='/src/image/mega-logo.png' className='mega-logo' alt="logo" /> 
+                        <img src='/image/mega-logo.png' className='mega-logo' alt="logo" /> 
                     </Navbar.Brand>
 
                     <Navbar.Toggle />
@@ -55,7 +55,7 @@ const Header = () => {
                                 <LuBaggageClaim className="nav-icon ms-0" />
                             </div>
 
-                            {/* AUTH BUTTON */}
+
                             {user ? (
                                 <Link to={"/add"} className="btn Add-collection mx-2">
                                     <FaCirclePlus />
@@ -71,7 +71,7 @@ const Header = () => {
                 </Container>
             </Navbar>
 
-            {/* NAV MENU */}
+
             <section className='header-nav'>
                 <div className='container-fluid'>
                     <div className='menu d-flex justify-content-center align-items-center'>

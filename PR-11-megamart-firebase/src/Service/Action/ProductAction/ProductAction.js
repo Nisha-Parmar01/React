@@ -1,5 +1,5 @@
 // redux/actions/productAction.js
-import {db} from '../../config/firebase.config'
+import { db } from "../../config/firebase.config";
 import {
   collection,
   getDocs,
@@ -10,7 +10,6 @@ import {
   getDoc,
   setDoc,
 } from "firebase/firestore";
-
 
 // 🔹 ACTION CREATORS (simple string)
 
@@ -31,6 +30,10 @@ export const getProductsSuccess = (data) => ({
 export const getSingleProductSuccess = (data) => ({
   type: "GET_SINGLE_PRODUCT",
   payload: data,
+});
+
+export const clearProduct = () => ({
+  type: "CLEAR_PRODUCT",
 });
 
 export const addProductSuccess = (data) => ({
@@ -61,7 +64,6 @@ export const getProducts = () => {
       });
 
       dispatch(getProductsSuccess(data));
-
     } catch (error) {
       dispatch(productError(error.message));
     }
@@ -80,16 +82,14 @@ export const getSingleProduct = (id) => {
           getSingleProductSuccess({
             id: snap.id,
             ...snap.data(),
-          })
+          }),
         );
       }
-
     } catch (error) {
       dispatch(productError(error.message));
     }
   };
 };
-
 
 export const addProduct = (product) => {
   return async (dispatch) => {
@@ -108,14 +108,12 @@ export const addProduct = (product) => {
       }
 
       dispatch(addProductSuccess(finalProduct));
-
     } catch (error) {
       dispatch(productError(error.message));
       throw error;
     }
   };
 };
-
 
 export const deleteProduct = (id) => {
   return async (dispatch) => {
@@ -125,7 +123,6 @@ export const deleteProduct = (id) => {
       await deleteDoc(doc(db, "products", id));
 
       dispatch(deleteProductSuccess(id));
-
     } catch (error) {
       dispatch(productError(error.message));
     }
@@ -143,9 +140,8 @@ export const updateProduct = (id, updatedData) => {
         updateProductSuccess({
           id,
           ...updatedData,
-        })
+        }),
       );
-
     } catch (error) {
       dispatch(productError(error.message));
     }
