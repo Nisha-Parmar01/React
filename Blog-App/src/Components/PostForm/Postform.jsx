@@ -23,11 +23,20 @@ const PostForm = () => {
     image: ""
   });
 
+  const [errors, setErrors] = useState({
+    title: "",
+    description: "",
+    date: "",
+    image: ""
+  });
+
   const [loading, setLoading] = useState(false);
   const [imageUploading, setImageUploading] = useState(false);
 
   const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    setForm((prevForm) => ({ ...prevForm, [name]: value }));
+    setErrors((prevErrors) => ({ ...prevErrors, [name]: "" }));
   };
 
   const handleImageUpload = async (e) => {
@@ -36,7 +45,8 @@ const PostForm = () => {
       try {
         setImageUploading(true);
         const imageUrl = await UploadImag(file);
-        setForm({ ...form, image: imageUrl });
+        setForm((prevForm) => ({ ...prevForm, image: imageUrl }));
+        setErrors((prevErrors) => ({ ...prevErrors, image: "" }));
       } catch (error) {
         console.error("Image upload failed:", error);
         alert("Image upload failed. Please try again.");
@@ -44,6 +54,26 @@ const PostForm = () => {
         setImageUploading(false);
       }
     }
+  };
+
+  const validateForm = () => {
+    const newErrors = {};
+
+    if (!form.title.trim()) {
+      newErrors.title = "Title is required.";
+    }
+    if (!form.description.trim()) {
+      newErrors.description = "Description is required.";
+    }
+    if (!form.date) {
+      newErrors.date = "Date is required.";
+    }
+    if (!form.image) {
+      newErrors.image = "Image is required.";
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
   };
 
   const handleSubmit = async (e) => {
@@ -55,8 +85,7 @@ const PostForm = () => {
       return;
     }
 
-    if (!form.title || !form.description || !form.date || !form.image) {
-      alert("All fields required");
+    if (!validateForm()) {
       return;
     }
 
@@ -100,30 +129,39 @@ const PostForm = () => {
         <h3 className="text-center mb-3">Add Blog</h3>
 
         <form onSubmit={handleSubmit}>
-          <input
-            type="text"
-            name="title"
-            className="form-control mb-3"
-            placeholder="Title"
-            value={form.title}
-            onChange={handleChange}
-          />
+          <div className="mb-3">
+            <input
+              type="text"
+              name="title"
+              className={`form-control ${errors.title ? "is-invalid" : ""}`}
+              placeholder="Title"
+              value={form.title}
+              onChange={handleChange}
+            />
+            {errors.title && <div className="invalid-feedback">{errors.title}</div>}
+          </div>
 
-          <textarea
-            name="description"
-            className="form-control mb-3"
-            placeholder="Description"
-            value={form.description}
-            onChange={handleChange}
-          />
+          <div className="mb-3">
+            <textarea
+              name="description"
+              className={`form-control ${errors.description ? "is-invalid" : ""}`}
+              placeholder="Description"
+              value={form.description}
+              onChange={handleChange}
+            />
+            {errors.description && <div className="invalid-feedback">{errors.description}</div>}
+          </div>
 
-          <input
-            type="date"
-            name="date"
-            className="form-control mb-3"
-            value={form.date}
-            onChange={handleChange}
-          />
+          <div className="mb-3">
+            <input
+              type="date"
+              name="date"
+              className={`form-control ${errors.date ? "is-invalid" : ""}`}
+              value={form.date}
+              onChange={handleChange}
+            />
+            {errors.date && <div className="invalid-feedback">{errors.date}</div>}
+          </div>
 
           <select
             name="category"
@@ -143,13 +181,16 @@ const PostForm = () => {
             <option value="Fashion">Fashion</option>
           </select>
 
-          <input
-            type="file"
-            accept="image/*"
-            className="form-control mb-3"
-            onChange={handleImageUpload}
-            disabled={imageUploading}
-          />
+          <div className="mb-3">
+            <input
+              type="file"
+              accept="image/*"
+              className={`form-control ${errors.image ? "is-invalid" : ""}`}
+              onChange={handleImageUpload}
+              disabled={imageUploading}
+            />
+            {errors.image && <div className="invalid-feedback">{errors.image}</div>}
+          </div>
 
           {imageUploading && (
             <div className="mb-3 text-center">

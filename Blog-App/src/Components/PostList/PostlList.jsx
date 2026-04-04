@@ -2,12 +2,15 @@ import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchPosts } from "../../Service/Actions/PostAction";
 import { Link } from "react-router-dom";
+import { Pagination } from "react-bootstrap";
 
 const PostList = () => {
   const dispatch = useDispatch();
-  const posts = useSelector(state => state.postReducer.posts);
+  const posts = useSelector(state => state.postReducer.posts) || [];
   const user = useSelector(state => state.authReducer.user);
   const [search, setSearch] = useState("");
+  const [currentPage, setCurrentPage] = useState(1); 
+    const postsPerPage = 6; 
 
   useEffect(() => {
     dispatch(fetchPosts());
@@ -22,7 +25,25 @@ const PostList = () => {
     );
   });
 
+   const indexOfLastPost = currentPage * postsPerPage;
+  const indexOfFirstPost = indexOfLastPost - postsPerPage;
+  const currentPosts = filteredPosts.slice(indexOfFirstPost, indexOfLastPost);
+  const totalPages = Math.ceil(filteredPosts.length / postsPerPage);
+   const paginationItems = [];
+  for (let number = 1; number <= totalPages; number++) {
+    paginationItems.push(
+      <Pagination.Item
+        key={number}
+         active={number === currentPage}
+        onClick={() => setCurrentPage(number)}
+      >
+        {number}
+      </Pagination.Item>
+          );
+  }
+
   return (
+    <>
     <div className="container mt-4">
       <div className="text-center mb-4">
         {user && (
@@ -40,13 +61,13 @@ const PostList = () => {
         />
       </div>
 
-      {filteredPosts.length === 0 ? (
+      {currentPosts.length === 0 ? (
         <div className="text-center text-muted">
           {search ? "No posts match your search." : "No posts available yet."}
         </div>
       ) : (
         <div className="row">
-          {filteredPosts.map(post => (
+          {currentPosts.map(post => (
             <div className="col-md-4 mb-4" key={post.id}>
               <Link to={`/post/${post.id}`} className="text-decoration-none">
                 <div className="card shadow h-100">
@@ -71,7 +92,21 @@ const PostList = () => {
           ))}
         </div>
       )}
+      {totalPages > 1 && (
+        <Pagination className="justify-content-center">
+          <Pagination.Prev
+            onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+            disabled={currentPage === 1}
+          />
+          {paginationItems}
+          <Pagination.Next
+            onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+            disabled={currentPage === totalPages}
+          />
+        </Pagination>
+      )}
     </div>
+    </>
   );
 };
 

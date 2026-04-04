@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, Link } from "react-router-dom";
 import { Card, Form, Button, Container } from "react-bootstrap";
-import { updatePost } from "../../Service/Actions/PostAction";
+import { fetchPosts, updatePost } from "../../Service/Actions/PostAction";
+import UploadImag from "../../Service/UploadImg";
 
 const Edit = () => {
   const dispatch = useDispatch();
@@ -10,8 +11,9 @@ const Edit = () => {
   const { id } = useParams();
   const posts = useSelector((state) => state.postReducer.posts);
   const user = useSelector((state) => state.authReducer.user);
+  const [imageUploading, setImageUploading] = useState(false);
 
-  const post = posts.find(p => p.id === id);
+   const post = posts.find(p => p.id.toString() === id);
 
   const [form, setForm] = useState({
     title: "",
@@ -21,7 +23,11 @@ const Edit = () => {
     image: ""
   });
 
-  useEffect(() => {
+   useEffect(() => {
+    dispatch(fetchPosts());
+  }, [dispatch]);
+
+   useEffect(() => {
     if (post) {
       setForm({
         title: post.title,
@@ -45,9 +51,29 @@ const Edit = () => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleImageUpload = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    try {
+      setImageUploading(true);
+      const imageUrl = await UploadImag(file);
+      setForm((prevForm) => ({ ...prevForm, image: imageUrl }));
+    } catch (error) {
+      console.error("Image upload failed:", error);
+      alert("Image upload failed. Please try again.");
+    } finally {
+      setImageUploading(false);
+    }
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    dispatch(updatePost(id, form));
+
+    await dispatch(updatePost(id, {
+      ...form,
+      userId: post.userId
+    }));
     navigate(`/post/${id}`);
   };
 
@@ -85,9 +111,16 @@ const Edit = () => {
               value={form.category}
               onChange={handleChange}
             >
-              <option>Tech</option>
-              <option>Food</option>
-              <option>Travel</option>
+              <option value="Tech">Tech</option>
+              <option value="Food">Food</option>
+              <option value="Travel">Travel</option>
+              <option value="Health">Health</option>
+              <option value="Lifestyle">Lifestyle</option>
+              <option value="Business">Business</option>
+              <option value="Education">Education</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Sports">Sports</option>
+              <option value="Fashion">Fashion</option>
             </Form.Select>
           </Form.Group>
 
@@ -103,6 +136,18 @@ const Edit = () => {
 
           <Form.Group className="mb-3">
             <Form.Control
+              type="file"
+              accept="image/*"
+              onChange={handleImageUpload}
+              disabled={imageUploading}
+            />
+            {imageUploading && (
+              <div className="text-muted mt-2">Uploading image...</div>
+            )}
+          </Form.Group>
+
+          <Form.Group className="mb-3">
+            <Form.Control
               type="text"
               name="image"
               placeholder="Image URL"
@@ -111,6 +156,17 @@ const Edit = () => {
               required
             />
           </Form.Group>
+
+          {form.image && (
+            <div className="mb-3">
+              <img
+                src={form.image}
+                alt="Preview"
+                className="img-fluid rounded"
+                style={{ maxHeight: "200px", objectFit: "cover" }}
+              />
+            </div>
+          )}
 
           <Button variant="success" type="submit" className="w-100">
             Update Post

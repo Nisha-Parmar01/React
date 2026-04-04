@@ -12,12 +12,10 @@ const PostDetails = () => {
   const user = useSelector((state) => state.authReducer.user);
 
   useEffect(() => {
-    if (posts.length === 0) {
-      dispatch(fetchPosts());
-    }
-  }, [dispatch, posts.length]);
+    dispatch(fetchPosts());
+  }, [dispatch])
 
-  const post = posts.find(p => p.id === id);
+const post = posts.find(p => p.id.toString() === id);
 
   if (!post) {
     return <div className="container mt-4">Post not found</div>;
